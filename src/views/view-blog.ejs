@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('./partials/header') %>
+    <title>
+      <%= blog.title %> | Blog
+    </title>
+</head>
+
+<body class="bg-light">
+  <%- include('./partials/nav') %>
+
+    <div class="container mt-5 d-flex justify-content-center">
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden p-4 w-100" style="max-width: 900px;">
+
+        <!-- Top Section: Image + Meta -->
+        <div class="row g-4 align-items-start">
+          <!-- Blog Image -->
+          <div class="col-md-5">
+            <img src="<%= blog.featuredImageURL %>" class="img-fluid rounded-3 shadow-sm"
+              style="width: 100%; height: 350px; object-fit: cover;" alt="Blog Image">
+          </div>
+
+          <!-- Blog Meta -->
+          <div class="col-md-7 d-flex flex-column justify-content-center">
+            <h1 class="fw-bold mb-3">
+              <%= blog.title %>
+            </h1>
+            <p class="text-muted mb-1">
+              ✍️ <span class="fw-semibold">
+                <%= blog.author %>
+              </span>
+            </p>
+            <p class="mb-0">
+              🏷️ <span class="badge bg-primary fs-6">
+                <%= blog.category %>
+              </span>
+            </p>
+            <br>
+            <br>
+            <p class="fw-bold mb-3">
+              createdBy:
+              <img src="<%= blog.createdBy.profilePicture %>" style="width: 40px" alt="profilePic">
+              <%= blog.createdBy.firstName %>
+                <%= blog.createdBy.lastName %>
+            </p>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <hr class="my-4">
+
+        <!-- Blog Content -->
+        <div class="row">
+          <div class="col-12">
+            <article class="fs-5 lh-lg" style="white-space: pre-line;">
+              <%= blog.content %>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- comments -->
+    <div class="container mb-5 mt-3 d-flex justify-content-center">
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden p-4 w-100" style="max-width: 900px;">
+
+        <!-- Heading -->
+        <h4 class="mb-4">💬 Comments (<%= comments.length %>)</h4>
+
+        <!-- Add Comment Form -->
+        <% if (locals.user) { %>
+          <form action="/blog/comments/<%= blog._id %>" method="post" class="mb-4">
+            <div class="input-group">
+              <input type="text" class="form-control rounded-start-pill" name="comment" placeholder="Write a comment..."
+                required>
+              <button type="submit" class="btn btn-primary rounded-end-pill">Post</button>
+            </div>
+          </form>
+
+          <% } %>
+
+            <hr>
+
+            <!-- Comments List -->
+            <%- include('./partials/comments') %>
+
+
+      </div>
+    </div>
+
+
+
+
+    <%- include('./partials/scripts') %>
+</body>
+
+</html>

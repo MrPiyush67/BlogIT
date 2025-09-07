@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/header') %>
+        <title>HomePage</title>
+</head>
+
+<body>
+
+    <%- include('./partials/nav') %>
+        <h1>This is SignUp Page!</h1>
+        <form action="/user/signup" method="post"
+            style="display: flex; flex-direction: column; width: 40%; padding-left: 20px;">
+            <label for="FirstName">FirstName: </label>
+            <input type="text" name="FirstName" placeholder="Enter First Name" id="">
+            <label for="LastName">LastName: </label>
+            <input type="text" name="LastName" id="">
+            <label for="Email">Email: </label>
+            <input type="email" name="Email" id="">
+            <label for="Password">Password: </label>
+            <input type="password" name="Password" id="">
+            <button type="submit">SignUp</button>
+        </form>
+
+
+        <%- include('./partials/scripts') %>
+</body>
+
+</html>

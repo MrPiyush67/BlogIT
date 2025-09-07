@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('./partials/header') %>
+    <title>HomePage</title>
+</head>
+
+<body>
+
+  <%- include('./partials/nav') %>
+    <h1> Welcome to Blog Page!</h1>
+
+    <!-- Form Section -->
+    <div class="container form-container mt-3 mb-3 d-flex justify-content-center align-items-start">
+      <div class="card shadow-sm w-100" style="max-width: 800px; padding: 20px;">
+        <form action="/blog/add-blog" method="POST" enctype="multipart/form-data">
+          <!-- Blog Title -->
+          <div class="mb-3">
+            <label for="blogTitle" class="form-label">Title</label>
+            <input type="text" class="form-control" id="blogTitle" name="title" placeholder="Enter blog title" required>
+          </div>
+
+          <!-- Author -->
+          <div class="mb-3">
+            <label for="blogAuthor" class="form-label">Author</label>
+            <input type="text" class="form-control" id="blogAuthor" name="author" placeholder="Enter author name"
+              required>
+          </div>
+
+          <!-- Category -->
+          <div class="mb-3">
+            <label for="blogCategory" class="form-label">Category</label>
+            <select class="form-select" id="blogCategory" name="category" required>
+              <option value="" selected disabled>Select category</option>
+              <option value="technology">Technology</option>
+              <option value="lifestyle">Lifestyle</option>
+              <option value="travel">Travel</option>
+              <option value="food">Food</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <!-- Content -->
+          <div class="mb-3">
+            <label for="blogContent" class="form-label">Content</label>
+            <textarea class="form-control" id="blogContent" name="content" rows="6"
+              placeholder="Write your blog content here..." required></textarea>
+          </div>
+
+          <!-- Image Upload -->
+          <div class="mb-3">
+            <label for="blogImage" class="form-label">Featured Image</label>
+            <input class="form-control" type="file" id="blogImage" name="featuredImage" accept="image/*">
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary w-100">Publish Blog</button>
+        </form>
+      </div>
+    </div>
+    <%- include('./partials/scripts') %>
+</body>
+
+</html>

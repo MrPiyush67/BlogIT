@@ -1,0 +1,24 @@
+<% comments.forEach(comment=> { %>
+  <div class="d-flex mb-4">
+    <!-- User Avatar -->
+    <img src="<%= comment.userId.profilePicture %>" class="rounded-circle me-3 shadow-sm"
+      style="width: 45px; height: 45px; object-fit: cover;" alt="Profile Picture">
+
+    <!-- Comment Body -->
+    <div class="flex-grow-1">
+      <h6 class="mb-1">
+        <%= comment.userId.firstName %>
+          <%= comment.userId.lastName %>
+            <small class="text-muted">
+              · <%= new Date(comment.createdAt).toLocaleString("en-US", { month: "short" , day: "numeric" ,
+                year: "numeric" , hour: "2-digit" , minute: "2-digit" }) %>
+            </small>
+      </h6>
+      <p class="mb-2">
+        <%= comment.content %>
+      </p>
+
+    </div>
+  </div>
+  <hr>
+  <% }) %>
