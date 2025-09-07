@@ -38,7 +38,6 @@ router.route('/:id')
     const id = req.params.id;
     const blog = await Blog.findById(id).populate("createdBy")
     const comments = await Comment.find({ blogId: id }).populate("userId").sort({ createdAt: -1 })
-    console.log(comments)
     res.render('view-blog', { user: req.user, blog: blog, comments: comments })
   })
 
